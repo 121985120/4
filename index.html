@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>UP CLUB — Casino Style Color & Number Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060a;
+  --card:#0f1724;
+  --glass: rgba(255,255,255,0.04);
+  --muted: #9aa7b2;
+  --neon-blue: #2fd6ff;
+  --neon-pink: #ff59c2;
+  --accent: linear-gradient(90deg,#26a6ff,#7be2ff);
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{margin:0;min-height:100vh;background:var(--bg);color:#e6eef6;display:flex;align-items:center;justify-content:center;padding:24px;flex-direction:column}
+
+/* ---------- Login Panel ---------- */
+.login-panel {
+  width:360px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  margin-bottom:20px;
+}
+.login-bg {
+  background-image:url('https://i.ibb.co/d4kXkVKN');
+  background-size:cover;
+  background-position:center;
+  height:200px;
+}
+.login-form {
+  background: rgba(0,0,0,0.6);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+input {
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background: rgba(255,255,255,0.05);
+  color:#fff;
+}
+button {
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background: var(--accent);
+  color:#012434;
+  font-weight:800;
+  cursor:pointer;
+}
+.error { color:#ff6b6b; font-size:12px; text-align:center; display:none; }
+
+/* ---------- Game Panel ---------- */
+.panel.game-panel{display:none; width:100%; max-width:1200px; margin-top:24px;}
+.wrap{width:100%;max-width:1200px;display:grid;grid-template-columns:420px 1fr;gap:20px}
+
+/* ---------- Full Game Styles (same as before) ---------- */
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));border-radius:14px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,0.6);overflow:hidden}
+.preview-card{margin-top:10px;border-radius:10px;overflow:hidden;height:420px;position:relative;border:1px solid rgba(255,255,255,0.03)}
+.preview-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.66) contrast(1.05);transform-origin:center}
+.overlay-glass{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.35));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;gap:8px}
+.overlay-glass .title{font-weight:700;font-size:18px}
+.overlay-glass .sub{color:var(--muted);font-size:13px}
+.avatars{display:flex;gap:8px;align-items:center;margin-top:8px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#fff, #ddd);display:inline-flex;align-items:center;justify-content:center;color:#001;box-shadow:0 8px 18px rgba(0,0,0,0.6)}
+.avatar svg{width:22px;height:22px;opacity:0.95}
+.game-panel{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;position:relative}
+.topbar{display:flex;align-items:center;gap:12px}
+.jackpot{flex:1;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+.jackpot .label{font-size:13px;color:var(--muted)}
+.jackpot .amount{font-weight:800;font-size:20px;margin-top:6px}
+.controls{display:flex;gap:12px;align-items:center}
+.balance-card{padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));min-width:170px}
+.balance-card .muted{font-size:13px;color:var(--muted)}
+.balance-card .bal{font-weight:800;font-size:18px;margin-top:6px}
+.timer{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#111826, #07111a);display:flex;flex-direction:column;align-items:center;min-width:140px;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+.timer .time{font-size:20px;font-weight:800}
+.timer .small{font-size:12px;color:var(--muted)}
+.main-game{display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:8px}
+.play-area{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));padding:14px;border-radius:12px;min-height:360px}
+.pick-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.colorBtn{flex:1;padding:16px;border-radius:10px;border:none;font-weight:800;cursor:pointer;min-width:100px;box-shadow:0 10px 30px rgba(0,0,0,0.5), 0 0 18px rgba(0,0,0,0.12);color:#031827;letter-spacing:0.6px;font-size:15px;}
+.color-red{background:linear-gradient(180deg,#ff7b7b,#e64545);color:#fff}
+.color-green{background:linear-gradient(180deg,#7bf08f,#2fa84f);color:#01220c}
+.color-blue{background:linear-gradient(180deg,#9ed8ff,#2f9bff);color:#021633}
+.number-picker{margin-top:12px;display:flex;gap:8px;align-items:center}
+.number-input{width:120px;padding:10px;border-radius:10px;border:none;background:var(--glass);font-weight:700;font-size:16px;color:#fff}
+.bets-list{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 10px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));border:1px solid rgba(255,255,255,0.03);font-weight:700;cursor:pointer;}
+.side-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));padding:14px;border-radius:12px;min-height:360px}
+.result-big{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));min-height:140px}
+.result-number{font-size:44px;font-weight:900;letter-spacing:2px;margin-top:8px}
+.result-color{padding:6px 12px;border-radius:999px;font-weight:800;margin-top:8px}
+.history{margin-top:12px;max-height:160px;overflow:auto}
+.histItem{display:flex;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px dashed rgba(255,255,255,0.03);font-size:13px}
+.hist-left{display:flex;gap:10px;align-items:center}
+.win{color:#7bf08f;font-weight:800}
+.lose{color:#ff7b7b;font-weight:800}
+.win-effect{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;}
+.win-effect.show{opacity:1}
+.glow-win{position:absolute;left:50%;transform:translateX(-50%);top:20px;padding:8px 18px;border-radius:999px;background:linear-gradient(90deg,#ff9bd7,#87eaff);color:#001;font-weight:900;box-shadow:0 10px 50px rgba(60,200,255,0.12)}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr;max-width:920px}.main-game{grid-template-columns:1fr;gap:12px}.side-card{order:2}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PANEL -->
+<div class="login-panel" id="loginPanel">
+  <div class="login-bg"></div>
+  <div class="login-form">
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <div class="error" id="errorMsg">Incorrect username or password</div>
+  </div>
+</div>
+
+<!-- GAME PANEL -->
+<div class="panel game-panel" id="gamePanel">
+  <div class="wrap">
+
+    <!-- LEFT: Preview -->
+    <div class="panel">
+      <div class="preview-card" aria-hidden="true">
+        <div class="preview-bg" style="background-image:url('https://i.ibb.co/d4kXkVKN')"></div>
+        <div class="overlay-glass">
+          <div class="title">Welcome — Demo</div>
+          <div class="sub" id="userLabel">Logged in</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Game UI (same as original full code) -->
+    <!-- For brevity, reuse your previous game-panel HTML & JS here -->
+
+  </div>
+
+  <!-- win effect -->
+  <div class="win-effect" id="winEffect">
+    <div class="glow-win" id="glowText" style="display:none">YOU WON!</div>
+  </div>
+</div>
+
+<script>
+// ---------- LOGIN SCRIPT ----------
+const loginBtn = document.getElementById('loginBtn');
+const usernameInput = document.getElementById('username');
+const passwordInput = document.getElementById('password');
+const errorMsg = document.getElementById('errorMsg');
+const loginPanel = document.getElementById('loginPanel');
+const gamePanel = document.getElementById('gamePanel');
+const userLabel = document.getElementById('userLabel');
+
+loginBtn.addEventListener('click', function(){
+  const user = usernameInput.value.trim();
+  const pass = passwordInput.value.trim();
+
+  // Admin login
+  if(user === 'admin' && pass === 'nikhil'){
+    loginPanel.style.display = 'none';
+    gamePanel.style.display = 'flex';
+    userLabel.innerText = 'Admin logged in';
+  } 
+  // Any other username/password demo
+  else if(user !== '' && pass !== ''){
+    loginPanel.style.display = 'none';
+    gamePanel.style.display = 'flex';
+    userLabel.innerText = `Logged in as ${user} (demo)`;
+  }
+  else{
+    errorMsg.style.display = 'block';
+  }
+});
+
+/* ---------- Insert full game JS code here ---------- */
+// You can copy your previous game JS from your original index.html
+</script>
+
+</body>
+</html>
